@@ -1,6 +1,7 @@
 import { Lato } from "next/font/google";
 import "./globals.css";
 
+import Providers from "./providers";
 
 const lato = Lato({ subsets: ["latin"], weight: ["100","300","400","700","900"], variable: "--font-lato", display: "swap" });
 
@@ -12,11 +13,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={lato.className}>
       <body
-        className={` ${lato.variable} antialiased`}
-      >
-        {children}
+        className={`antialiased`}
+      >   <Providers>{children}</Providers>
+        
       </body>
     </html>
   );
